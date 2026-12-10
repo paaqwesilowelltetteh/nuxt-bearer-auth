@@ -57,7 +57,7 @@ try {
       'nuxt-bearer-auth': `file:${archive}`,
     },
   }, null, 2))
-  await writeFile(join(fixture, 'nuxt.config.ts'), `export default defineNuxtConfig({ modules: ['nuxt-bearer-auth'] })\n`)
+  await writeFile(join(fixture, 'nuxt.config.ts'), `export default defineNuxtConfig({\n  modules: ['nuxt-bearer-auth'],\n  vite: { ssr: { noExternal: ['unctx'] } },\n})\n`)
 
   console.log(`Fixture: ${fixture}`)
   console.log(`Requested versions: Nuxt ${nuxtVersion}, Node.js ${nodeVersion}, npm ${npmVersion}, nuxt-csurf ${csurfVersion}`)
