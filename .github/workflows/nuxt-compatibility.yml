@@ -77,6 +77,8 @@ jobs:
             node: '24.19.0'
           - nuxt: '4.6.1'
             node: '24.19.0'
+          - nuxt: '4.7.1'
+            node: '24.19.0'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
