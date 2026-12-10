@@ -410,6 +410,29 @@ export default defineNuxtConfig({
 });
 ```
 
+## Custom token flow (app-specific backend call)
+
+For endpoints the module does not own (claim-access, activation, invite acceptance), use the public server-sessions subpath instead of copying the Redis writer. This subpath is server-only; do not import `nuxt-bearer-auth/dist/...`.
+
+```ts
+import { createBearerAuthSession } from "nuxt-bearer-auth/server/sessions";
+
+export default defineEventHandler(async (event) => {
+  const result = await $fetch<{ token: string; user: { id: string } }>(
+    `${useRuntimeConfig().apiBaseUrl}/app-specific/flow`,
+    { method: "POST", body: await readBody(event) },
+  );
+
+  await createBearerAuthSession(event, {
+    userId: result.user.id,
+    token: result.token,
+    profile: result.user,
+  });
+
+  return { success: true, user: result.user };
+});
+```
+
 ## Community Direction
 
 Planned extension points:

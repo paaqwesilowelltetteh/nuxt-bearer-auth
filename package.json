@@ -1,6 +1,6 @@
 {
   "name": "nuxt-bearer-auth",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "description": "Reusable Nuxt authentication module for bearer-token APIs with Redis sessions and CSRF protection.",
   "type": "module",
   "license": "MIT",
@@ -31,6 +31,10 @@
     "./server": {
       "types": "./dist/runtime/server/utils/authorization.d.ts",
       "import": "./dist/runtime/server/utils/authorization.js"
+    },
+    "./server/sessions": {
+      "types": "./dist/runtime/server/utils/sessions.d.ts",
+      "import": "./dist/runtime/server/utils/sessions.js"
     }
   },
   "main": "./dist/module.mjs",

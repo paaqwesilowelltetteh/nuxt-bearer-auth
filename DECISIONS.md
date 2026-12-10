@@ -28,3 +28,8 @@
 26. Phase 4 ships `<Can>`/`<Cannot>` on one shared pure client evaluator (`evaluateAbilities`) mirroring the frozen matcher semantics. An empty requirement means unrestricted, and disabled authorization renders as cannot — both identical to existing route/server behavior; there is no special UI mode for `enabled: false`.
 27. Authorization directives (`v-can`) are rejected: they duplicate the component and composable APIs, weaken TypeScript ergonomics, complicate SSR/hydration, and add public surface without new capability.
 28. Delivering the `@nuxt/schema` runtime-config and h3 event-context type augmentations to consumers is deferred to a separate maintenance change: fixing it safely requires declaration-graph/build work (unbuild rollup fragility, decision 24), no runtime behavior depends on it, and Phase 4 scope forbids build-system restructuring.
+
+## 0.2.0 public server session helpers
+
+- Added the additive `nuxt-bearer-auth/server/sessions` package subpath exposing the existing Redis session helpers (`create/get/update/destroy/requireBearerAuthSession`, user-session listing/revocation, and cookie-id read) for consumer apps that must issue or update a session after an app-specific backend call without copying the Redis writer.
+- The root entry and `nuxt-bearer-auth/server` authorization entry remain unchanged; no runtime behavior or session contract changed.
